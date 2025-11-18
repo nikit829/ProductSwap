@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>View Swap Requests | Product Swap</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #f3e8ff, #e0f7fa);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      padding: 40px;
+      color: #222;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h2 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background-color: #7b5cff;
+      color: white;
+    }
+
+    tr:hover {
+      background: rgba(245, 243, 255, 0.7);
+    }
+
+    button {
+      padding: 7px 14px;
+      margin-right: 6px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .accept { background: linear-gradient(135deg, #4caf50, #66bb6a); }
+    .reject { background: linear-gradient(135deg, #f44336, #ef5350); }
+    .chat { background: linear-gradient(135deg, #7b5cff, #4ea1ff); }
+
+    button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+    .status {
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .pending { color: #e69500; }
+    .accepted { color: #2e7d32; }
+    .rejected { color: #c62828; }
+
+    .no-data {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h2>Swap Requests for Your Products</h2>
+
+  <table id="requestsTable">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Requester</th>
+        <th>Status</th>
+        <th>Request Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    fetch('../includes/fetch_request.php')
+      .then(res => res.text())
+      .then(text => {
+        const jsonStart = text.indexOf('[');
+        if (jsonStart !== -1) text = text.substring(jsonStart);
+        const data = JSON.parse(text);
+        const tbody = document.querySelector('#requestsTable tbody');
+
+        if (!data || data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="no-data">No requests found.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = data.map(req => `
+          <tr>
+            <td>${req.product_name}</td>
+            <td>${req.requester_name}</td>
+            <td class="status ${req.status}">${req.status}</td>
+            <td>${req.request_date}</td>
+            <td>
+              ${req.status === 'pending' ? `
+                <button class="accept" onclick="handleRequest(${req.request_id}, 'accept')">Accept</button>
+                <button class="reject" onclick="handleRequest(${req.request_id}, 'reject')">Reject</button>
+              ` : req.status === 'accepted' ? `
+                <button class="chat" onclick="startChat(${req.current_user}, ${req.requester_id})">💬 Chat Now</button>
+              ` : '—'}
+            </td>
+          </tr>
+        `).join('');
+      });
+
+    function handleRequest(requestId, action) {
+      fetch('../includes/handle_request.php', {
+        method: 'POST',
+        body: new URLSearchParams({ request_id: requestId, action: action })
+      })
+      .then(() => { alert(`✅ Request ${action}ed successfully!`); location.reload(); });
+    }
+
+    function startChat(senderId, receiverId) {
+      window.location.href = `../includes/chat.php?sender_id=${senderId}&receiver_id=${receiverId}`;
+    }
+  </script>
+</body>
+</html>

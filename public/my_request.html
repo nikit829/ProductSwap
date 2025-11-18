@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Swap Requests | Product Swap</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #dbeafe, #f3e8ff, #e0f7fa);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      padding: 40px;
+      color: #222;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    h2 {
+      text-align: center;
+      color: #222;
+      margin-bottom: 25px;
+      font-size: 28px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 12px 15px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background-color: #7b5cff;
+      color: white;
+    }
+
+    tr:hover {
+      background: rgba(245, 243, 255, 0.7);
+    }
+
+    .chat-btn {
+      background: linear-gradient(135deg, #7b5cff, #4ea1ff);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .chat-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .status {
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+
+    .pending { color: #e69500; }
+    .accepted { color: #2e7d32; }
+    .rejected { color: #c62828; }
+
+    .no-data {
+      text-align: center;
+      padding: 20px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h2>My Swap Requests</h2>
+
+  <table id="myRequestsTable">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Owner</th>
+        <th>Status</th>
+        <th>Request Date</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    fetch('../includes/fetch_my_request.php')
+      .then(res => res.text())
+      .then(text => {
+        const jsonStart = text.indexOf('[');
+        if (jsonStart !== -1) text = text.substring(jsonStart);
+        const data = JSON.parse(text);
+        const tbody = document.querySelector('#myRequestsTable tbody');
+
+        if (!data || data.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="no-data">No requests found.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = data.map(req => `
+          <tr>
+            <td>${req.product_name}</td>
+            <td>${req.owner_name}</td>
+            <td class="status ${req.status}">${req.status}</td>
+            <td>${req.request_date}</td>
+            <td>
+              ${req.status === 'accepted' 
+                ? `<button class="chat-btn" onclick="startChat(${req.current_user}, ${req.owner_id})">💬 Chat Now</button>`
+                : '—'}
+            </td>
+          </tr>
+        `).join('');
+      });
+
+    function startChat(senderId, receiverId) {
+      window.location.href = `../includes/chat.php?sender_id=${senderId}&receiver_id=${receiverId}`;
+    }
+  </script>
+</body>
+</html>

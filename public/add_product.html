@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Product | Product Swap</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top left, #0f0f0f, #000);
+      color: #fff;
+      overflow: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      width: 250%;
+      height: 250%;
+      top: -75%;
+      left: -75%;
+      background: conic-gradient(from 0deg, #ff8ae2, #8ea6ff, #91f5f5, #f7e38a, #ff8ae2);
+      animation: rotate 20s linear infinite;
+      opacity: 0.15;
+      z-index: 0;
+    }
+
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 40px 35px;
+      width: 90%;
+      max-width: 450px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.1);
+      
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 30px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 10px 14px;
+      margin-top: 6px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+
+    input:focus, textarea:focus, select:focus {
+      background: rgba(255,255,255,0.25);
+      box-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+
+    button {
+      display: block;
+      margin: 25px auto 0 auto;
+      width: fit-content;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background: #fff;
+      color: #000;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255,255,255,0.2);
+    }
+
+    .back {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: 0.3s ease;
+    }
+
+    .back:hover {
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.6);
+    }
+  </style>
+</head>
+<body>
+  <form class="container" action="../includes/add_product.php" method="POST" enctype="multipart/form-data">
+    <h2>Add Product</h2>
+
+    <label for="product_name">Product Name</label>
+    <input type="text" id="product_name" name="product_name" placeholder="Enter product name" required>
+
+    <label for="category">Category</label>
+    <select id="category" name="category" required>
+      <option value="" disabled selected>Select a category</option>
+      <option value="Books">Books</option>
+      <option value="Clothes">Clothes</option>
+      <option value="Gadgets">Gadgets</option>
+      <option value="Accessories">Accessories</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <label for="condition_type">Condition</label>
+    <select id="condition_type" name="condition_type" required>
+      <option value="New">New</option>
+      <option value="Used">Used</option>
+    </select>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" placeholder="Write a short description..." rows="4" required></textarea>
+
+    <label for="image">Upload Image</label>
+    <input type="file" id="image" name="image" accept="image/*" required>
+
+    <button type="submit">Add Product</button>
+
+    <a href="../includes/dashboard.php" class="back">Back to Dashboard</a>
+
+  </form>
+</body>
+</html>

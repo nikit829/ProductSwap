@@ -1,0 +1,207 @@
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(-45deg, #f9a8d4, #fcd34d, #a5f3fc, #c7d2fe);
+      background-size: 400% 400%;
+      animation: gradientShift 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+  /* header design */
+header {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(2px);
+  padding: 18px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+  position: fixed;
+  top: 17px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  border-radius: 18px;
+  transition: all 0.4s ease;
+}
+
+header:hover {
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  background: linear-gradient(90deg, #ffd6f6, #a5f3fc, #fff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.15);
+}
+
+nav a {
+  margin-left: 25px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0%;
+  height: 4px;
+  background: linear-gradient(90deg, #91f5f5, #ff8ae2, #f7e38a);
+  border-radius: 5px;
+  transition: width 0.6s ease;
+}
+
+nav a:hover {
+  color: #fff;
+  text-shadow: 0 5px 14px rgba(255,255,255,0.8);
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* body design */
+    .hero {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 40px;
+      animation: floatIn 1.5s ease forwards;
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-box {
+      background: rgb(242 141 141 / 15%);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      padding: 60px;
+      max-width: 700px;
+      box-shadow: 0 0 40px rgba(255, 255, 255, 0.2);
+      animation: glow 4s ease-in-out infinite alternate;
+
+      position: relative;
+      overflow: hidden; 
+    }
+    
+    @keyframes glow {
+      from { box-shadow: 0 0 25px rgba(255,255,255,0.3); }
+      to { box-shadow: 0 0 55px rgba(255,255,255,0.6); }
+    }
+    
+    .hero-box h2 {
+      font-size: 44px;
+      margin-bottom: 20px;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+  
+    /* shimmer effect */
+    .hero-box::before {
+      content: "";
+      position: absolute;
+      top: -100%;
+      left: -100%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.6) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+    
+    .hero-box:hover::before {
+      opacity: 1;
+      animation: shimmerDiagonal 1s ease-in-out forwards;
+    }
+    
+    @keyframes shimmerDiagonal {
+      0% {
+        transform: translate(-50%, -50%);
+        opacity: 0.2;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(50%, 50%);
+        opacity: 0;
+      }
+    }
+    
+    /* card hover effect */
+
+    .hero-box p {
+      max-width: 600px;
+      font-size: 18px;
+      margin: 0 auto 35px;
+      color: rgba(255,255,255,0.95);
+      line-height: 1.6;
+    }
+
+    .buttons a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 40px;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 30px;
+      text-decoration: none;
+      transition: 0.3s ease;
+      backdrop-filter: blur(8px);
+    }
+
+    .buttons a:hover {
+      background: #fff;
+      color: #333;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.5px;
+    }
